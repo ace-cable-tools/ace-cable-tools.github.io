@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Voltage Conduit Fill Calculator - How Many Cat6 Cables Fit in EMT?</title>
+<meta name="description" content="Free conduit fill calculator for low-voltage cable. See how many Cat6, Cat6A, Cat5e, coax, fiber or security cables fit in 1/2 inch to 4 inch EMT at 40% fill.">
+<style>
+  :root { --navy:#1F3A5F; --orange:#E87722; --bg:#EAF1F8; --line:#B7C4D1; --ink:#1E2837; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:28px 20px; }
+  header h1 { margin:0 0 6px; font-size:1.7rem; }
+  header p { margin:0; color:#c8d7e8; }
+  main { max-width:860px; margin:0 auto; padding:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:20px; }
+  label { display:block; font-weight:600; margin:14px 0 4px; }
+  select, input { width:100%; padding:10px; font-size:1rem; border:1px solid var(--line); border-radius:6px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:600px) { .row { grid-template-columns:1fr; } }
+  .result { background:var(--bg); border-left:6px solid var(--orange); padding:16px; border-radius:6px; margin-top:18px; }
+  .big { font-size:2.2rem; font-weight:700; color:var(--navy); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th { background:var(--navy); color:#fff; padding:8px; text-align:center; }
+  td { border:1px solid var(--line); padding:8px; text-align:center; }
+  tr.pick td { background:#C6E0B4; font-weight:700; }
+  .cta { background:var(--navy); color:#fff; border-radius:10px; padding:20px; }
+  .cta a { display:inline-block; margin-top:10px; background:var(--orange); color:#fff; font-weight:700; padding:12px 20px; border-radius:6px; text-decoration:none; }
+  small, .note { color:#555; font-size:.9rem; }
+  h2 { color:var(--navy); margin-top:0; }
+</style>
+</head>
+<body>
+<p style="font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:14px auto 0;padding:0 16px"><a href="index.html">Ace Cable Tools</a> &nbsp;|&nbsp; <a href="conduit-fill.html">Conduit fill</a> &nbsp;|&nbsp; <a href="poe-budget.html">PoE budget</a></p>
+<header>
+  <h1>Low Voltage Conduit Fill Calculator</h1>
+  <p>How many Cat6, Cat6A, coax, fiber or security cables fit in EMT conduit?</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Calculator</h2>
+    <div class="row">
+      <div>
+        <label for="cable">Cable type</label>
+        <select id="cable"></select>
+      </div>
+      <div>
+        <label for="od">Cable outside diameter (inches)</label>
+        <input id="od" type="number" step="0.001" min="0.05" max="2">
+        <small>Check your cable's spec sheet. Diameters vary by brand.</small>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="size">EMT conduit size</label>
+        <select id="size"></select>
+      </div>
+      <div>
+        <label for="count">Cables you need to pull (optional)</label>
+        <input id="count" type="number" min="1" step="1" placeholder="e.g. 24">
+      </div>
+    </div>
+    <div class="result">
+      <div>Maximum cables in this conduit at 40% fill</div>
+      <div class="big" id="max">-</div>
+      <div id="detail" class="note"></div>
+      <div id="need" style="margin-top:10px;font-weight:600"></div>
+    </div>
+    <table>
+      <thead><tr><th>EMT size</th><th>Inside area (sq in)</th><th>40% fill (sq in)</th><th>Max cables</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+    <p class="note">Based on NEC Chapter 9, Table 1 (40% fill for 3 or more cables; 53% for one; 31% for two) and Table 4 EMT dimensions.
+    This is a planning tool. Always follow the adopted code, the project specs and the cable maker's pull limits. Long runs and bends may need a bigger conduit.</p>
+  </div>
+
+  <div class="cta">
+    <h2 style="color:#fff">Track every cable on the job</h2>
+    Cable Pull + Label Schedule - an Excel / Google Sheets template that builds cable IDs, prints your label list,
+    and tells you how many boxes to order and how far along the job is.<br>
+    <a href="https://payhip.com/b/JSVZD">See the template - $9</a>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>How conduit fill works</h2>
+    <p>The code limits how much of a conduit's inside area the cables can take up, so they can be pulled without damage.
+    For three or more cables the limit is 40% of the inside area. One cable may fill 53% and two cables 31%.</p>
+    <p>Each cable's area is found from its outside diameter: area = 3.1416 x (diameter / 2) squared. Divide the allowed
+    fill area by one cable's area and round down.</p>
+    <p class="note">This page was made with the help of AI. Numbers are checked against the published tables, but you are responsible for your install.</p>
+  </div>
+</main>
+<script>
+// EMT total internal area, sq in (NEC Chapter 9, Table 4)
+const EMT = [["1/2\"",0.304],["3/4\"",0.533],["1\"",0.864],["1-1/4\"",1.496],["1-1/2\"",2.036],
+             ["2\"",3.356],["2-1/2\"",5.858],["3\"",8.846],["3-1/2\"",11.545],["4\"",14.753]];
+// Typical outside diameters, inches - user can overwrite
+const CABLES = [["Cat5e (typical)",0.20],["Cat6 (typical)",0.23],["Cat6A (typical)",0.30],["RG6 coax (typical)",0.27],
+                ["22/4 security (typical)",0.16],["18/2 (typical)",0.15],["6-strand indoor fiber (typical)",0.19],["Custom",0.25]];
+const $ = id => document.getElementById(id);
+function maxCables(area, od) {
+  const a = Math.PI * (od / 2) ** 2;
+  let n = Math.floor(area * 0.40 / a + 1e-9);
+  if (n >= 3) return n;
+  if (Math.floor(area * 0.31 / a + 1e-9) >= 2) return 2;   // two cables: 31%
+  return area * 0.53 / a >= 1 ? 1 : 0;                      // one cable: 53%
+}
+function draw() {
+  const od = parseFloat($("od").value), si = +$("size").value, need = parseInt($("count").value);
+  if (!(od > 0)) { $("max").textContent = "-"; return; }
+  const a = Math.PI * (od / 2) ** 2, m = maxCables(EMT[si][1], od);
+  $("max").textContent = m + (m === 1 ? " cable" : " cables");
+  $("detail").textContent = "One cable = " + a.toFixed(4) + " sq in. " + EMT[si][0] + " EMT allows " + (EMT[si][1] * 0.4).toFixed(3) + " sq in at 40%.";
+  let pick = -1;
+  if (need > 0) { pick = EMT.findIndex(e => maxCables(e[1], od) >= need);
+    $("need").textContent = pick < 0 ? "For " + need + " cables you need more than one 4\" conduit."
+      : "For " + need + " cables use at least " + EMT[pick][0] + " EMT."; } else $("need").textContent = "";
+  $("tbl").innerHTML = EMT.map((e, i) => "<tr" + (i === pick ? ' class="pick"' : "") + "><td>" + e[0] + "</td><td>" + e[1].toFixed(3) +
+    "</td><td>" + (e[1] * 0.4).toFixed(3) + "</td><td>" + maxCables(e[1], od) + "</td></tr>").join("");
+}
+$("cable").innerHTML = CABLES.map((c, i) => "<option value='" + i + "'>" + c[0] + "</option>").join("");
+$("size").innerHTML = EMT.map((e, i) => "<option value='" + i + "'>" + e[0] + "</option>").join("");
+$("cable").value = 1; $("size").value = 2; $("od").value = CABLES[1][1];
+$("cable").onchange = () => { $("od").value = CABLES[$("cable").value][1]; draw(); };
+["od", "size", "count"].forEach(id => $(id).oninput = draw);
+draw();
+</script>
+</body>
+</html>
+
