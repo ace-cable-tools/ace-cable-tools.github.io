@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Voltage Voltage Drop Calculator - 12V and 24V Camera, Access Control and Alarm Wire</title>
+<meta name="description" content="Free voltage drop calculator for 12V and 24V low voltage runs. Enter wire gauge (22 to 12 AWG), one-way length and amps to see volts lost, volts at the device and the longest run allowed.">
+<style>
+  :root { --navy:#1F3A5F; --orange:#E87722; --bg:#EAF1F8; --line:#B7C4D1; --ink:#1E2837; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:28px 20px; }
+  header h1 { margin:0 0 6px; font-size:1.7rem; }
+  header p { margin:0; color:#c8d7e8; }
+  main { max-width:860px; margin:0 auto; padding:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:20px; }
+  label { display:block; font-weight:600; margin:14px 0 4px; }
+  select, input { width:100%; padding:10px; font-size:1rem; border:1px solid var(--line); border-radius:6px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:600px) { .row { grid-template-columns:1fr; } }
+  .result { background:var(--bg); border-left:6px solid var(--orange); padding:16px; border-radius:6px; margin-top:18px; }
+  .big { font-size:2.2rem; font-weight:700; color:var(--navy); }
+  .bad { color:#B00020; } .good { color:#1B6E2D; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th { background:var(--navy); color:#fff; padding:8px; }
+  td { border:1px solid var(--line); padding:8px; text-align:center; }
+  tr.pick td { background:#C6E0B4; font-weight:700; }
+  .cta { background:var(--navy); color:#fff; border-radius:10px; padding:20px; margin-bottom:20px; }
+  .cta a { display:inline-block; margin-top:10px; background:var(--orange); color:#fff; font-weight:700; padding:12px 20px; border-radius:6px; text-decoration:none; }
+  small, .note { color:#555; font-size:.9rem; }
+  h2 { color:var(--navy); margin-top:0; }
+</style>
+</head>
+<body>
+<p style="max-width:860px;margin:14px auto 0;padding:0 16px"><a href="index.html">Ace Cable Tools</a> &nbsp;|&nbsp; <a href="conduit-fill.html">Conduit fill</a> &nbsp;|&nbsp; <a href="poe-budget.html">PoE budget</a> &nbsp;|&nbsp; <a href="voltage-drop.html">Voltage drop</a></p>
+<header>
+  <h1>Low Voltage Voltage Drop Calculator</h1>
+  <p>Will the camera, lock or panel still get enough volts at the end of the run?</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Calculator</h2>
+    <div class="row">
+      <div><label for="v">Supply voltage (DC volts)</label><input id="v" type="number" step="0.1" min="1" value="12"></div>
+      <div><label for="a">Load (amps)</label><input id="a" type="number" step="0.01" min="0.01" value="0.5">
+        <small>From the device label. 500 mA = 0.5 A.</small></div>
+    </div>
+    <div class="row">
+      <div><label for="g">Wire gauge (copper)</label><select id="g"></select></div>
+      <div><label for="l">One-way length (feet)</label><input id="l" type="number" step="1" min="1" value="150"></div>
+    </div>
+    <label for="p">Allowed drop (%)</label>
+    <input id="p" type="number" step="1" min="1" max="50" value="10">
+    <small>Many device makers ask for no more than 10% on 12V and 24V DC. Check the device's install sheet.</small>
+    <div class="result">
+      <div>Voltage at the device</div>
+      <div class="big" id="out">-</div>
+      <div id="detail" class="note"></div>
+      <div id="verdict" style="margin-top:10px;font-weight:600"></div>
+    </div>
+    <table>
+      <thead><tr><th>Gauge</th><th>Ohms per 1000 ft</th><th>Volts lost</th><th>Volts at device</th><th>Longest run at this load</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+    <p class="note">The longest run is the one-way length that stays inside the allowed drop. The green row is the smallest wire that works for your length.</p>
+  </div>
+
+  <div class="cta">
+    <b style="font-size:1.2rem">Track every cable on the job</b><br>
+    Cable Pull + Label Schedule - an Excel / Google Sheets template that builds cable IDs, prints your label list and counts boxes to order.<br>
+    <a href="https://payhip.com/b/JSVZD">See the template - $9</a>
+  </div>
+
+  <div class="card">
+    <h2>How voltage drop works</h2>
+    <p>Wire has resistance, so some voltage is lost on the way to the device and on the way back. For a two-wire DC run:</p>
+    <p><b>volts lost = 2 x one-way feet x amps x (ohms per 1000 ft / 1000)</b></p>
+    <p>The 2 is there because the current travels out on one conductor and back on the other. A thicker wire (smaller gauge number) has less resistance and loses less.</p>
+    <p>Example: 150 ft of 18 AWG, 0.5 A, 12 V. Volts lost = 2 x 150 x 0.5 x 6.385 / 1000 = 0.96 V. The device gets 11.04 V, an 8% drop.</p>
+    <p class="note">Resistance values are for solid bare copper at 68 F (20 C). Stranded wire, copper-clad aluminum (CCA) and hot spaces lose more.
+    This is a planning tool, not a code book. Follow the device maker's limits and the project specs. This page was made with the help of AI.</p>
+  </div>
+</main>
+<script>
+// ohms per 1000 ft, solid bare copper, 20 C
+const AWG = [["22 AWG",16.14],["20 AWG",10.15],["18 AWG",6.385],["16 AWG",4.016],["14 AWG",2.525],["12 AWG",1.588]];
+const $ = id => document.getElementById(id);
+function draw() {
+  const v = parseFloat($("v").value), a = parseFloat($("a").value), l = parseFloat($("l").value), p = parseFloat($("p").value), gi = +$("g").value;
+  if (!(v > 0 && a > 0 && l > 0 && p > 0)) { $("out").textContent = "-"; return; }
+  const drop = r => 2 * l * a * r / 1000, allow = v * p / 100;
+  const d = drop(AWG[gi][1]), pct = d / v * 100;
+  $("out").textContent = Math.max(v - d, 0).toFixed(2) + " V";
+  $("detail").textContent = "Lost in the wire: " + d.toFixed(2) + " V (" + pct.toFixed(1) + "%). Allowed: " + allow.toFixed(2) + " V.";
+  const pick = AWG.findIndex(w => drop(w[1]) <= allow + 1e-9);
+  const ok = d <= allow + 1e-9;
+  $("verdict").className = ok ? "good" : "bad";
+  $("verdict").textContent = ok ? "OK - inside the " + p + "% limit."
+    : (pick < 0 ? "Too much drop, even on 12 AWG. Shorten the run, raise the voltage or move the power supply closer."
+                : "Too much drop. Use " + AWG[pick][0] + " or thicker.");
+  $("tbl").innerHTML = AWG.map((w, i) => { const x = drop(w[1]);
+    return "<tr" + (i === pick ? ' class="pick"' : "") + "><td>" + w[0] + "</td><td>" + w[1] + "</td><td>" + x.toFixed(2) + "</td><td>" +
+      Math.max(v - x, 0).toFixed(2) + "</td><td>" + Math.floor(allow * 1000 / (2 * a * w[1]) + 1e-9) + " ft</td></tr>"; }).join("");
+}
+$("g").innerHTML = AWG.map((w, i) => "<option value='" + i + "'>" + w[0] + "</option>").join("");
+$("g").value = 2;
+["v", "a", "g", "l", "p"].forEach(id => $(id).oninput = draw);
+draw();
+</script>
+</body>
+</html>
