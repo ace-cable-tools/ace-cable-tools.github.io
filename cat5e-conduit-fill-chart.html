@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Many Cat5e Cables Fit in Conduit? Cat5e EMT Fill Chart (1/2 to 2-1/2 inch)</title>
-<meta name="description" content="Cat5e conduit fill chart: how many Cat5e cables fit in 1/2, 3/4, 1, 1-1/4, 1-1/2, 2 and 2-1/2 inch EMT at 40% fill, with the math shown.">
+<title>How Many Cat5e Cables Fit in Conduit? Cat5e EMT Fill Chart (1/2 to 4 inch)</title>
+<meta name="description" content="Cat5e conduit fill chart: how many Cat5e cables fit in 1/2, 3/4, 1, 1-1/4, 1-1/2, 2, 2-1/2, 3, 3-1/2 and 4 inch EMT at 40% fill, with the math shown.">
 <style>:root{--navy:#1F3A5F;--orange:#E87722;--bg:#EAF1F8;--line:#B7C4D1;--ink:#1E2837}
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
 header{background:var(--navy);color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:1.7rem}header p{margin:0;color:#c8d7e8}
@@ -22,6 +22,9 @@ h2{color:var(--navy);margin-top:0}h3{color:var(--navy);margin-bottom:4px}.note{c
 <tr><td>1-1/2"</td><td>2.036</td><td>0.814</td><td><b>25</b></td></tr>
 <tr><td>2"</td><td>3.356</td><td>1.342</td><td><b>42</b></td></tr>
 <tr><td>2-1/2"</td><td>5.858</td><td>2.343</td><td><b>74</b></td></tr>
+<tr><td>3"</td><td>8.846</td><td>3.538</td><td><b>112</b></td></tr>
+<tr><td>3-1/2"</td><td>11.545</td><td>4.618</td><td><b>146</b></td></tr>
+<tr><td>4"</td><td>14.753</td><td>5.901</td><td><b>187</b></td></tr>
 </tbody></table>
 <p class="note">Your cable may be thicker or thinner than 0.20 inch - check the spec sheet. Plenum, shielded and outdoor versions are often larger.
 For a different diameter, use the <a href="conduit-fill.html">conduit fill calculator</a>.</p></div>
@@ -43,12 +46,18 @@ Cable Pull + Label Schedule - an Excel / Google Sheets template that builds cabl
 <p><b>42 cables</b>, using a 0.20 inch cable. 40% of 3.356 sq in is 1.342 sq in. Divide by 0.0314 sq in per cable and round down: 42.</p>
 <h3>How many Cat5e cables fit in 2-1/2" EMT?</h3>
 <p><b>74 cables</b>, using a 0.20 inch cable. 40% of 5.858 sq in is 2.343 sq in. Divide by 0.0314 sq in per cable and round down: 74.</p>
+<h3>How many Cat5e cables fit in 3" EMT?</h3>
+<p><b>112 cables</b>, using a 0.20 inch cable. 40% of 8.846 sq in is 3.538 sq in. Divide by 0.0314 sq in per cable and round down: 112.</p>
+<h3>How many Cat5e cables fit in 3-1/2" EMT?</h3>
+<p><b>146 cables</b>, using a 0.20 inch cable. 40% of 11.545 sq in is 4.618 sq in. Divide by 0.0314 sq in per cable and round down: 146.</p>
+<h3>How many Cat5e cables fit in 4" EMT?</h3>
+<p><b>187 cables</b>, using a 0.20 inch cable. 40% of 14.753 sq in is 5.901 sq in. Divide by 0.0314 sq in per cable and round down: 187.</p>
 </div>
 <div class="card"><h2>Where the numbers come from</h2>
 <p>EMT inside areas are from NEC Chapter 9, Table 4. Fill limits are from Chapter 9, Table 1: 40% for three or more cables, 31% for two, 53% for one.
 One cable's area is 3.1416 x (diameter / 2) squared.</p>
 <p>Fill is not the only limit. Long runs, several bends and the cable maker's pulling tension can call for a bigger conduit or a pull box.
 Many designers plan data conduits below the 40% limit to leave room for later cables.</p>
-<p>Other charts: <a href="cat6-conduit-fill-chart.html">Cat6 chart</a> &nbsp;|&nbsp; <a href="cat6a-conduit-fill-chart.html">Cat6A chart</a> &nbsp;|&nbsp; <a href="rg6-conduit-fill-chart.html">RG6 coax chart</a></p>
+<p>Other charts: <a href="cat6-conduit-fill-chart.html">Cat6 chart</a> &nbsp;|&nbsp; <a href="cat6a-conduit-fill-chart.html">Cat6A chart</a> &nbsp;|&nbsp; <a href="rg6-conduit-fill-chart.html">RG6 Coax chart</a></p>
 <p class="note">This is a planning tool, not a code book. Always follow the adopted code and the project specs. This page was made with the help of AI.</p></div>
 </main></body></html>
