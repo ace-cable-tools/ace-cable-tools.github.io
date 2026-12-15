@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiber Optic Link Loss Budget Calculator - OM3, OM4 and OS2 Test Limit in dB</title>
+<meta name="description" content="Free fiber optic loss budget calculator. Enter fiber type, length, connector pairs and splices to get the maximum allowed link loss in dB for OM3, OM4, OM1/OM2 and OS2 singlemode.">
+<style>
+  :root { --navy:#1F3A5F; --orange:#E87722; --bg:#EAF1F8; --line:#B7C4D1; --ink:#1E2837; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:28px 20px; }
+  header h1 { margin:0 0 6px; font-size:1.7rem; }
+  header p { margin:0; color:#c8d7e8; }
+  main { max-width:860px; margin:0 auto; padding:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:20px; }
+  label { display:block; font-weight:600; margin:14px 0 4px; }
+  select, input { width:100%; padding:10px; font-size:1rem; border:1px solid var(--line); border-radius:6px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:600px) { .row { grid-template-columns:1fr; } }
+  .result { background:var(--bg); border-left:6px solid var(--orange); padding:16px; border-radius:6px; margin-top:18px; }
+  .big { font-size:2.2rem; font-weight:700; color:var(--navy); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th { background:var(--navy); color:#fff; padding:8px; }
+  td { border:1px solid var(--line); padding:8px; text-align:center; }
+  .cta { background:var(--navy); color:#fff; border-radius:10px; padding:20px; margin-bottom:20px; }
+  .cta a { display:inline-block; margin-top:10px; background:var(--orange); color:#fff; font-weight:700; padding:12px 20px; border-radius:6px; text-decoration:none; }
+  small, .note { color:#555; font-size:.9rem; }
+  h2 { color:var(--navy); margin-top:0; }
+</style>
+</head>
+<body>
+<p style="max-width:860px;margin:14px auto 0;padding:0 16px"><a href="index.html">Ace Cable Tools</a> &nbsp;|&nbsp; <a href="conduit-fill.html">Conduit fill</a> &nbsp;|&nbsp; <a href="poe-budget.html">PoE budget</a> &nbsp;|&nbsp; <a href="voltage-drop.html">Voltage drop</a> &nbsp;|&nbsp; <a href="fiber-loss-budget.html">Fiber loss</a></p>
+<header>
+  <h1>Fiber Optic Loss Budget Calculator</h1>
+  <p>What is the most loss this link is allowed to have when you test it?</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Calculator</h2>
+    <label for="f">Fiber type and wavelength</label>
+    <select id="f"></select>
+    <div class="row">
+      <div><label for="len">Link length</label><input id="len" type="number" step="1" min="0" value="300"></div>
+      <div><label for="u">Length unit</label><select id="u"><option value="ft">feet</option><option value="m">meters</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="c">Connector pairs (mated)</label><input id="c" type="number" step="1" min="0" value="2">
+        <small>A patch panel at each end = 2 pairs.</small></div>
+      <div><label for="s">Splices</label><input id="s" type="number" step="1" min="0" value="0">
+        <small>Count pigtail splices too.</small></div>
+    </div>
+    <div class="row">
+      <div><label for="cl">Loss per connector pair (dB)</label><input id="cl" type="number" step="0.05" min="0" value="0.75"></div>
+      <div><label for="sl">Loss per splice (dB)</label><input id="sl" type="number" step="0.05" min="0" value="0.3"></div>
+    </div>
+    <div class="result">
+      <div>Maximum allowed link loss</div>
+      <div class="big" id="out">-</div>
+      <div id="detail" class="note"></div>
+    </div>
+    <table>
+      <thead><tr><th>Part</th><th>Count</th><th>Loss each</th><th>Loss (dB)</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+    <p class="note">If your tester reads less loss than this number, the link passes this budget. Your project may set a tighter limit - the spec wins.</p>
+  </div>
+
+  <div class="cta">
+    <b style="font-size:1.2rem">Track every cable on the job</b><br>
+    Cable Pull + Label Schedule - an Excel / Google Sheets template that builds cable IDs, prints your label list and counts boxes to order.<br>
+    <a href="https://payhip.com/b/JSVZD">See the template - $9</a>
+  </div>
+
+  <div class="card">
+    <h2>How a loss budget works</h2>
+    <p>Light is lost in three places: along the glass, at every mated connector pair, and at every splice. Add them up:</p>
+    <p><b>budget (dB) = length in km x dB per km + connector pairs x loss per pair + splices x loss per splice</b></p>
+    <p>Example: 300 m of OM4 at 850 nm, 2 connector pairs, 2 splices = 0.3 x 3.0 + 2 x 0.75 + 2 x 0.3 = 3.0 dB.</p>
+    <table>
+      <thead><tr><th>Fiber</th><th>Wavelength</th><th>Max dB per km</th></tr></thead>
+      <tbody id="ref"></tbody>
+    </table>
+    <p class="note">Cable values are the commonly published maximum cabled attenuation figures used with the TIA-568 method; 0.75 dB per connector pair and
+    0.3 dB per splice are the usual allowances. Older documents use 3.5 dB/km for OM3/OM4 and 0.5 dB/km for OS2 - check which edition your project cites.
+    Low-loss connectors are often rated well under 0.75 dB; change the box if your spec says so. The equipment has its own limit too (for example a 10G
+    short-reach link allows far less than this). This is a planning tool, not a standard. This page was made with the help of AI.</p>
+  </div>
+</main>
+<script>
+// [label, fiber, wavelength, dB per km]
+const F = [["OM3 / OM4 multimode - 850 nm","OM3 / OM4","850 nm",3.0],["OM3 / OM4 multimode - 1300 nm","OM3 / OM4","1300 nm",1.5],
+           ["OM1 / OM2 multimode - 850 nm","OM1 / OM2","850 nm",3.5],["OM1 / OM2 multimode - 1300 nm","OM1 / OM2","1300 nm",1.5],
+           ["OS2 singlemode - 1310 nm","OS2","1310 nm",0.4],["OS2 singlemode - 1550 nm","OS2","1550 nm",0.4]];
+const $ = id => document.getElementById(id);
+function draw() {
+  const f = F[+$("f").value], len = parseFloat($("len").value) || 0, c = parseInt($("c").value) || 0, s = parseInt($("s").value) || 0;
+  const cl = parseFloat($("cl").value) || 0, sl = parseFloat($("sl").value) || 0;
+  const km = ($("u").value === "ft" ? len * 0.3048 : len) / 1000;
+  const a = km * f[3], b = c * cl, d = s * sl, t = a + b + d;
+  $("out").textContent = t.toFixed(2) + " dB";
+  $("detail").textContent = f[1] + " at " + f[2] + ", " + (km * 1000).toFixed(0) + " m (" + (km * 3280.84).toFixed(0) + " ft).";
+  $("tbl").innerHTML = "<tr><td>Cable</td><td>" + km.toFixed(3) + " km</td><td>" + f[3] + " dB/km</td><td>" + a.toFixed(2) + "</td></tr>" +
+    "<tr><td>Connector pairs</td><td>" + c + "</td><td>" + cl + " dB</td><td>" + b.toFixed(2) + "</td></tr>" +
+    "<tr><td>Splices</td><td>" + s + "</td><td>" + sl + " dB</td><td>" + d.toFixed(2) + "</td></tr>" +
+    "<tr><td><b>Total</b></td><td></td><td></td><td><b>" + t.toFixed(2) + "</b></td></tr>";
+}
+$("f").innerHTML = F.map((x, i) => "<option value='" + i + "'>" + x[0] + "</option>").join("");
+$("ref").innerHTML = F.map(x => "<tr><td>" + x[1] + "</td><td>" + x[2] + "</td><td>" + x[3] + "</td></tr>").join("");
+$("u").value = "m";
+["f", "len", "u", "c", "s", "cl", "sl"].forEach(id => $(id).oninput = draw);
+$("s").value = 2;
+draw();
+</script>
+</body>
+</html>
