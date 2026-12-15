@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cable Tray Fill Calculator - How Many Cat6 Cables Fit in a Basket Tray or Ladder Tray</title>
+<meta name="description" content="Free cable tray fill calculator for low voltage cable. Enter tray width and depth to see how many Cat5e, Cat6, Cat6A or coax cables fit in a basket tray or ladder tray at 40% or 50% fill.">
+<style>:root{--navy:#1F3A5F;--orange:#E87722;--bg:#EAF1F8;--line:#B7C4D1;--ink:#1E2837}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:1.7rem}header p{margin:0;color:#c8d7e8}
+main{max-width:860px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:20px;overflow-x:auto}
+label{display:block;font-weight:600;margin:14px 0 4px}select,input{width:100%;padding:10px;font-size:1rem;border:1px solid var(--line);border-radius:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.result{background:var(--bg);border-left:6px solid var(--orange);padding:16px;border-radius:6px;margin-top:18px}.big{font-size:2.2rem;font-weight:700;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:10px}th{background:var(--navy);color:#fff;padding:8px}td{border:1px solid var(--line);padding:8px;text-align:center}
+h2{color:var(--navy);margin-top:0}.note,small{color:#555;font-size:.9rem}
+.cta{background:var(--navy);color:#fff;border-radius:10px;padding:20px;margin-bottom:20px}.cta a{display:inline-block;margin-top:10px;background:var(--orange);color:#fff;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none}</style></head><body>
+<p style="max-width:860px;margin:14px auto 0;padding:0 16px"><a href="index.html">Ace Cable Tools</a> &nbsp;|&nbsp; <a href="conduit-fill.html">Conduit fill</a> &nbsp;|&nbsp; <a href="poe-budget.html">PoE budget</a> &nbsp;|&nbsp; <a href="voltage-drop.html">Voltage drop</a> &nbsp;|&nbsp; <a href="fiber-loss-budget.html">Fiber loss</a></p>
+<header><h1>Cable Tray Fill Calculator</h1><p>How many low voltage cables fit in a basket tray or ladder tray?</p></header>
+<main>
+<div class="card"><h2>Calculator</h2>
+<div class="row">
+<div><label for="w">Tray width (inches)</label><select id="w"></select></div>
+<div><label for="d">Tray depth (inches)</label><select id="d"></select></div></div>
+<div class="row">
+<div><label for="c">Cable type</label><select id="c"></select></div>
+<div><label for="od">Cable outside diameter (inches)</label><input id="od" type="number" step="0.005" min="0.05" value="0.23">
+<small>Check your cable's data sheet - it varies by maker.</small></div></div>
+<label for="f">Fill limit</label>
+<select id="f"><option value="0.5">50% - ladder, basket or ventilated tray</option><option value="0.4">40% - solid bottom tray, or a tighter project spec</option></select>
+<div class="result"><div>Most cables that fit</div><div class="big" id="out">-</div><div id="detail" class="note"></div></div>
+<label for="n">Or: cables you plan to pull</label><input id="n" type="number" step="1" min="0" value="200">
+<div class="result"><div id="pct" style="font-weight:700"></div></div>
+</div>
+<div class="cta"><b style="font-size:1.2rem">Track every cable on the job</b><br>
+Cable Pull + Label Schedule - an Excel / Google Sheets template that builds cable IDs, prints your label list and counts boxes to order.<br>
+<a href="https://payhip.com/b/JSVZD">See the template - $9</a></div>
+<div class="card"><h2>Cat6 cables per tray size</h2>
+<p class="note">Cat6 at 0.23 in outside diameter, 50% fill.</p>
+<table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<div class="card"><h2>How tray fill works</h2>
+<p><b>cables = (tray width x tray depth x fill limit) / (cable area)</b>, where cable area = 3.1416 x diameter x diameter / 4.</p>
+<p>Example: a 12 x 4 inch tray has 48 square inches. At 50% that is 24 square inches. A 0.23 inch Cat6 cable takes 0.0415 square inches, so 577 cables fit.</p>
+<p>A tray at 50% by the math looks full to the top, because round cables leave air gaps. Leave room for cables added later.</p>
+<p class="note">50% of the tray area is the commonly cited limit for control, signal and data cables in ladder and ventilated trays; 40% is commonly cited
+for solid bottom trays and in some data center specs. Tray makers also list a weight limit - a full tray of cable is heavy, so check the maker's load
+chart and the support spacing. Power cables follow different rules. Follow your project specs and local code. This is a planning tool, not a code
+reference. This page was made with the help of AI.</p></div>
+</main>
+<script>
+const W=[2,4,6,8,12,18,24,30,36],D=[1,2,4,6],C=[["Cat5e",0.20],["Cat6",0.23],["Cat6A",0.30],["RG6 coax",0.27],["Other - type the diameter",0]];
+const $=id=>document.getElementById(id);
+const fit=(w,d,f,od)=>Math.floor(w*d*f/(Math.PI*od*od/4)+1e-9);
+function draw(){const w=+$("w").value,d=+$("d").value,f=+$("f").value,od=parseFloat($("od").value)||0,n=parseInt($("n").value)||0;
+ if(od<=0){$("out").textContent="-";return}
+ const m=fit(w,d,f,od);$("out").textContent=m+" cables";
+ $("detail").textContent=w+" x "+d+" in tray = "+(w*d)+" sq in; "+(f*100)+"% = "+(w*d*f).toFixed(1)+" sq in; each cable "+(Math.PI*od*od/4).toFixed(4)+" sq in.";
+ const p=n*Math.PI*od*od/4/(w*d)*100;
+ $("pct").textContent=n+" cables fill "+p.toFixed(1)+"% of the tray - "+(n<=m?"OK, inside the "+(f*100)+"% limit":"TOO MANY for the "+(f*100)+"% limit");
+ $("pct").style.color=n<=m?"#1F3A5F":"#B00020";}
+$("w").innerHTML=W.map(x=>"<option>"+x+"</option>").join("");$("d").innerHTML=D.map(x=>"<option>"+x+"</option>").join("");
+$("c").innerHTML=C.map((x,i)=>"<option value='"+i+"'>"+x[0]+"</option>").join("");
+$("w").value=12;$("d").value=4;$("c").value=1;
+$("c").oninput=()=>{const v=C[+$("c").value][1];if(v)$("od").value=v;draw()};
+["w","d","f","od","n"].forEach(id=>$(id).oninput=draw);
+$("th").innerHTML="<tr><th>Width</th>"+D.map(d=>"<th>"+d+" in deep</th>").join("")+"</tr>";
+$("tb").innerHTML=W.map(w=>"<tr><td><b>"+w+" in</b></td>"+D.map(d=>"<td>"+fit(w,d,0.5,0.23)+"</td>").join("")+"</tr>").join("");
+draw();
+</script></body></html>
