@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE Wattage Chart - PoE vs PoE+ vs PoE++ (802.3af, 802.3at, 802.3bt) Watts per Port</title>
+<meta name="description" content="PoE wattage chart: PoE (802.3af) 15.4 W, PoE+ (802.3at) 30 W, PoE++ (802.3bt) 60 W and 90 W per port, with the watts that reach the device and how many ports a switch power budget can feed.">
+<style>:root{--navy:#1F3A5F;--orange:#E87722;--bg:#EAF1F8;--line:#B7C4D1;--ink:#1E2837}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:1.7rem}header p{margin:0;color:#c8d7e8}
+main{max-width:860px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:20px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px}th{background:var(--navy);color:#fff;padding:8px}td{border:1px solid var(--line);padding:8px;text-align:center}
+h2{color:var(--navy);margin-top:0}h3{color:var(--navy);margin-bottom:4px}.note{color:#555;font-size:.9rem}
+.cta{background:var(--navy);color:#fff;border-radius:10px;padding:20px;margin-bottom:20px}.cta a{display:inline-block;margin-top:10px;background:var(--orange);color:#fff;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none}</style></head><body>
+<p style="max-width:860px;margin:14px auto 0;padding:0 16px"><a href="index.html">Ace Cable Tools</a> &nbsp;|&nbsp; <a href="poe-budget.html">PoE budget calculator</a> &nbsp;|&nbsp; <a href="cat6-max-distance.html">Cat6 max distance</a> &nbsp;|&nbsp; <a href="voltage-drop.html">Voltage drop</a></p>
+<header><h1>PoE Wattage Chart</h1><p>PoE vs PoE+ vs PoE++ - watts per port, and watts that reach the device</p></header>
+<main>
+<div class="card"><h2>PoE standards at a glance</h2>
+<table><thead><tr><th>Common name</th><th>Standard</th><th>Watts from the switch port</th><th>Watts at the device</th><th>Wire pairs used</th></tr></thead><tbody>
+<tr><td><b>PoE</b></td><td>802.3af (Type 1)</td><td>15.4 W</td><td>12.95 W</td><td>2</td></tr>
+<tr><td><b>PoE+</b></td><td>802.3at (Type 2)</td><td>30 W</td><td>25.5 W</td><td>2</td></tr>
+<tr><td><b>PoE++</b></td><td>802.3bt (Type 3)</td><td>60 W</td><td>51 W</td><td>4</td></tr>
+<tr><td><b>PoE++</b></td><td>802.3bt (Type 4)</td><td>90 W</td><td>71.3 W</td><td>4</td></tr>
+</tbody></table>
+<p class="note">The device gets less than the port sends because some power is lost as heat in up to 328 ft (100 m) of cable. Some makers
+label their Type 4 ports 100 W, and use their own names (UPOE, 4PPoE, Hi-PoE) - go by the standard and the watts on the data sheet.</p></div>
+<div class="card"><h2>How many ports can a switch power?</h2>
+<p>Switch power budget divided by the full watts per port. Most switches cannot run every port at full power.</p>
+<table><thead><tr><th>Switch PoE budget</th><th>PoE (15.4 W)</th><th>PoE+ (30 W)</th><th>PoE++ (60 W)</th><th>PoE++ (90 W)</th></tr></thead><tbody>
+<tr><td><b>65 W</b></td><td>4</td><td>2</td><td>1</td><td>0</td></tr><tr><td><b>130 W</b></td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><td><b>190 W</b></td><td>12</td><td>6</td><td>3</td><td>2</td></tr><tr><td><b>250 W</b></td><td>16</td><td>8</td><td>4</td><td>2</td></tr><tr><td><b>370 W</b></td><td>24</td><td>12</td><td>6</td><td>4</td></tr><tr><td><b>500 W</b></td><td>32</td><td>16</td><td>8</td><td>5</td></tr><tr><td><b>740 W</b></td><td>48</td><td>24</td><td>12</td><td>8</td></tr>
+</tbody></table>
+<p class="note">This is the worst case. Real devices usually draw less than the full class, so more ports often work - add up the real watts with the
+<a href="poe-budget.html">PoE budget calculator</a>.</p></div>
+<div class="cta"><b style="font-size:1.2rem">Label every port before the switch goes in</b><br>
+Patch Panel Label + Port Map - an Excel / Google Sheets template that prints your patch panel labels and keeps the port map for the closet.<br>
+<a href="https://payhip.com/b/hucWO">See the template - $9</a></div>
+<div class="card"><h2>Common questions</h2>
+<h3>Which PoE type does my device need?</h3>
+<p>Read the device data sheet for "802.3af", "802.3at" or "802.3bt" and its maximum watts. As a rough guide: desk phones and fixed cameras are usually
+PoE; many Wi-Fi access points and pan-tilt-zoom cameras need PoE+; high-power access points, displays and lighting can need PoE++.</p>
+<h3>Will a PoE+ device work on a PoE port?</h3>
+<p>It may power up at reduced function or not at all, because the port can only give 15.4 W. A lower-power device on a higher-power port is fine -
+the port only sends what the device asks for.</p>
+<h3>Does PoE need Cat6?</h3>
+<p>No - PoE works on Cat5e and up. For 60 W and 90 W, solid copper cable matters more than the category: avoid copper-clad aluminum (CCA), and
+expect more heat in large, tight bundles.</p>
+<h3>How far does PoE go?</h3>
+<p>The same 328 ft (100 m) as the data. See <a href="cat6-max-distance.html">how far can you run Cat6</a>.</p>
+<p class="note">Figures are the published IEEE 802.3af / at / bt power levels. This is a planning page, not a standard. This page was made with the
+help of AI.</p></div>
+</main></body></html>
