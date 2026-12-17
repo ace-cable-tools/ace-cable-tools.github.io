@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labor Burden Calculator for Contractors - Real Cost Per Hour</title>
+<meta name="description" content="Free labor burden calculator for construction and trade contractors. Add payroll taxes, workers comp, benefits and paid time off to see the real cost per hour and what to charge.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#1E2837;background:#F4F7FA;line-height:1.5}main{max-width:860px;margin:0 auto;padding:16px}h1,h2{color:#1F3A5F}h2{margin:0 0 6px}.card{background:#fff;border:1px solid #B7C4D1;border-radius:10px;padding:18px;margin-bottom:16px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}label{font-weight:600;display:block}input,select{width:100%;padding:9px;font:inherit;border:1px solid #8294a8;border-radius:6px;background:#fff}table{width:100%;border-collapse:collapse;margin-top:10px}th{background:#1F3A5F;color:#fff;padding:8px}td{border:1px solid #B7C4D1;padding:6px;text-align:center}.result{background:#EAF1F8;border-left:6px solid #E87722;padding:16px;border-radius:6px;margin-top:18px}.big{font-size:2rem;font-weight:700;color:#1F3A5F}.note{color:#555;font-size:.9rem}.cta{background:#1F3A5F;color:#fff;border-radius:10px;padding:18px;margin-bottom:16px}.cta a{display:inline-block;margin-top:10px;background:#E87722;color:#1E2837;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none}</style></head>
+<body><main><p><a href="index.html">Ace Cable Tools</a></p>
+<h1>Labor Burden Calculator for Contractors</h1>
+<p>Find out what one hour of an employee's work really costs you, and what to charge for it.</p>
+<div class="card"><div class="g">
+<div><label for="wage">Hourly wage ($)</label><input id="wage" type="number" min="0" step="0.5" value="30"></div>
+<div><label for="paid">Hours you pay for in a year</label><input id="paid" type="number" min="0" value="2080"></div>
+<div><label for="off">Paid hours not on a job</label><input id="off" type="number" min="0" value="120"></div>
+<div><label for="tax">Employer payroll taxes (% of pay)</label><input id="tax" type="number" min="0" step="0.1" value="9"></div>
+<div><label for="comp">Workers' comp + liability (% of pay)</label><input id="comp" type="number" min="0" step="0.1" value="5"></div>
+<div><label for="ben">Health, retirement ($ a year)</label><input id="ben" type="number" min="0" value="6000"></div>
+<div><label for="oth">Phone, training, gear ($ a year)</label><input id="oth" type="number" min="0" value="2500"></div>
+<div><label for="ovh">Overhead (% on top of cost)</label><input id="ovh" type="number" min="0" value="15"></div>
+<div><label for="mar">Profit margin (% of price)</label><input id="mar" type="number" min="0" value="15"></div></div>
+<div class="result" aria-live="polite"><div>Real cost per hour worked</div><div class="big" id="cost">-</div><div id="msg"></div></div>
+<div class="result"><div>Rate to charge per hour</div><div class="big" id="rate">-</div><div id="msg2"></div></div>
+<p class="note">The starting numbers are only an example. Put in your own from your payroll reports and insurance bills. Overtime is not included.</p></div>
+<div class="card"><h2>What is labor burden?</h2>
+<p>Labor burden is what you pay for an employee on top of the wage: employer payroll taxes, workers' comp, benefits, paid time off and gear. The burden rate is that extra cost as a percent of the wage.</p>
+<p><b>Burden rate</b> = (real cost per hour worked / hourly wage) - 1</p>
+<h3>The example above, step by step</h3>
+<table><thead><tr><th>Step</th><th>Math</th><th>Result</th></tr></thead><tbody>
+<tr><td>Pay for the year</td><td>$30 x 2,080 hours</td><td>$62,400</td></tr>
+<tr><td>Payroll taxes</td><td>9% of pay</td><td>$5,616</td></tr>
+<tr><td>Workers' comp + liability</td><td>5% of pay</td><td>$3,120</td></tr>
+<tr><td>Benefits and gear</td><td>$6,000 + $2,500</td><td>$8,500</td></tr>
+<tr><td>Total for the year</td><td>Add them up</td><td>$79,636</td></tr>
+<tr><td>Hours on jobs</td><td>2,080 - 120</td><td>1,960</td></tr>
+<tr><td><b>Real cost per hour</b></td><td>$79,636 / 1,960</td><td><b>$40.63</b></td></tr>
+<tr><td>Burden rate</td><td>$40.63 / $30 - 1</td><td>35.4%</td></tr></tbody></table></div>
+<div class="cta"><b style="font-size:1.3rem">Are your jobs covering that cost?</b><br>The Job Cost + Invoice Tracker for Excel compares what each job cost to your estimate, and shows who still owes you.<br><a href="https://payhip.com/b/GoFeI">See the tracker - $12</a></div>
+<div class="card"><h2>Common questions</h2>
+<h3>What do I put for payroll taxes?</h3><p>In the US, the employer share of Social Security and Medicare is 7.65% of pay for most workers. Federal and state unemployment tax come on top of that, and the state part depends on your state and your history. Your payroll report shows your real total.</p>
+<h3>What are paid hours not on a job?</h3><p>Holidays, vacation, sick days, training, shop time and drive time you pay for but cannot bill. The more of these there are, the more each working hour costs.</p>
+<h3>Is overhead part of labor burden?</h3><p>No. Burden belongs to one employee. Overhead is the rest of the business: office, trucks, rent and software. This page adds it after the burden. Do not count the same cost in both places.</p>
+<h3>How is the rate to charge worked out?</h3><p>Real cost, plus overhead, divided by (1 - margin). To price a whole job with material and subs, use the <a href="markup-margin.html">markup vs margin calculator</a>.</p>
+<p class="note">A planning tool, not tax, payroll or accounting advice. This page was made with the help of AI.</p></div></main>
+<script>const $=i=>document.getElementById(i),n=i=>Math.max(0,parseFloat($(i).value)||0),f=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function draw(){const w=n('wage'),h=n('paid')-n('off'),m=n('mar')/100;$('rate').textContent='-';$('msg2').textContent='';if(w<=0||h<=0){$('cost').textContent='-';$('msg').textContent=w<=0?'Enter the hourly wage.':'Hours not on a job must be less than the hours you pay for.';return}
+const pay=w*n('paid'),t=pay*(1+(n('tax')+n('comp'))/100)+n('ben')+n('oth'),c=t/h;$('cost').textContent=f(c);$('msg').textContent='Total for the year '+f(t)+'. Burden rate '+(100*(c/w-1)).toFixed(1)+'% on top of the wage.';
+if(m>=1){$('msg2').textContent='A margin has to be less than 100%.';return}const b=c*(1+n('ovh')/100),s=b/(1-m);$('rate').textContent=f(s);$('msg2').textContent='Cost with overhead '+f(b)+'. Profit '+f(s-b)+' an hour.'}
+document.querySelectorAll('input').forEach(e=>e.oninput=draw);draw();</script></body></html>
