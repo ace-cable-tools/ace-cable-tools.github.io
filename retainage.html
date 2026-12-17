@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retainage Calculator - Amount Held, Payment Due and Reverse Retainage</title>
+<meta name="description" content="Free construction retainage calculator. Find the retainage held, the payment due on this bill, and work backward from a check to the full amount billed.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#1E2837;background:#F4F7FA;line-height:1.5}main{max-width:860px;margin:0 auto;padding:16px}h1,h2{color:#1F3A5F}h2{margin:0 0 6px}.card{background:#fff;border:1px solid #B7C4D1;border-radius:10px;padding:18px;margin-bottom:16px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}label{font-weight:600;display:block}input,select{width:100%;padding:9px;font:inherit;border:1px solid #8294a8;border-radius:6px;background:#fff}table{width:100%;border-collapse:collapse;margin-top:10px}th{background:#1F3A5F;color:#fff;padding:8px}td{border:1px solid #B7C4D1;padding:6px;text-align:center}.result{background:#EAF1F8;border-left:6px solid #E87722;padding:16px;border-radius:6px;margin-top:18px}.big{font-size:2rem;font-weight:700;color:#1F3A5F}.note{color:#555;font-size:.9rem}.cta{background:#1F3A5F;color:#fff;border-radius:10px;padding:18px;margin-bottom:16px}.cta a{display:inline-block;margin-top:10px;background:#E87722;color:#1E2837;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none}</style></head>
+<body><main><p><a href="index.html">Ace Cable Tools</a></p>
+<h1>Construction Retainage Calculator</h1>
+<p>Work out how much is being held back, what is due on this bill, and how to go backward from a check.</p>
+<div class="card"><h2>Payment due on this bill</h2><div class="g">
+<div><label for="done">Work done to date, total ($)</label><input id="done" type="number" min="0" step="100" value="50000"></div>
+<div><label for="ret">Retainage (%)</label><input id="ret" type="number" min="0" max="100" step="0.5" value="10"></div>
+<div><label for="prev">Already paid or billed, after retainage ($)</label><input id="prev" type="number" min="0" step="100" value="18000"></div></div>
+<div class="result" aria-live="polite"><div>Payment due now</div><div class="big" id="due">-</div><div id="msg"></div></div></div>
+<div class="card"><h2>Reverse retainage calculator</h2><p>You know the check amount. Find the full amount before retainage was taken out.</p><div class="g">
+<div><label for="net">Check amount, after retainage ($)</label><input id="net" type="number" min="0" step="100" value="27000"></div>
+<div><label for="ret2">Retainage (%)</label><input id="ret2" type="number" min="0" max="100" step="0.5" value="10"></div></div>
+<div class="result" aria-live="polite"><div>Full amount before retainage</div><div class="big" id="gross">-</div><div id="msg2"></div></div>
+<p class="note">The starting numbers are only an example. Use the percentage in your contract.</p></div>
+<div class="card"><h2>What is retainage?</h2>
+<p>Retainage is part of each payment that the owner or general contractor holds until the work is finished. It is often 5% or 10%, but your contract sets the number.</p>
+<p><b>Retainage held</b> = work done to date x retainage %<br><b>Payment due</b> = work done to date - retainage held - earlier payments</p>
+<h3>The example above, step by step</h3>
+<table><thead><tr><th>Step</th><th>Math</th><th>Result</th></tr></thead><tbody>
+<tr><td>Work done to date</td><td>All work so far, not only this month</td><td>$50,000</td></tr>
+<tr><td>Retainage held</td><td>$50,000 x 10%</td><td>$5,000</td></tr>
+<tr><td>Earned after retainage</td><td>$50,000 - $5,000</td><td>$45,000</td></tr>
+<tr><td>Earlier payments</td><td>From your last bills</td><td>$18,000</td></tr>
+<tr><td><b>Payment due now</b></td><td>$45,000 - $18,000</td><td><b>$27,000</b></td></tr></tbody></table></div>
+<div class="cta"><b style="font-size:1.3rem">Who still owes you?</b><br>The Job Cost + Invoice Tracker for Excel lists your invoices, shows what is still unpaid, and compares what each job cost to your estimate. It does not split out retainage.<br><a href="https://payhip.com/b/GoFeI">See the tracker - $12</a></div>
+<div class="card"><h2>Common questions</h2>
+<h3>How do I work backward from the check?</h3><p>Divide by (1 - retainage). A $27,000 check with 10% held is $27,000 / 0.90 = $30,000 of work, with $3,000 held. Do not just add 10% to the check: that gives $29,700, which is too low.</p>
+<h3>What if I was paid late or short?</h3><p>On most pay applications, the line for earlier payments is what you billed before, after retainage, even if a check has not arrived. Keep the unpaid invoice on your list and chase it separately.</p>
+<h3>When do I get retainage back?</h3><p>Usually at the end of the job, after the punch list and closeout papers. Some contracts lower the percentage or release part of it earlier. State rules also differ, so check your contract and your state.</p>
+<h3>Does retainage change my price?</h3><p>No, only when you get the money. The total is the same, but you carry the cost until it is paid. See the <a href="labor-burden.html">labor burden calculator</a> for what your crew costs you in the meantime.</p>
+<p class="note">A planning tool, not legal or accounting advice. This page was made with the help of AI.</p></div></main>
+<script>const $=i=>document.getElementById(i),n=i=>Math.max(0,parseFloat($(i).value)||0),f=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function draw(){const r=n('ret')/100,t=n('done'),p=n('prev');$('due').textContent='-';if(t<=0)$('msg').textContent='Enter the work done to date.';else if(r>1)$('msg').textContent='Retainage cannot be more than 100%.';else{const h=t*r,e=t-h,d=e-p;if(d<-0.005)$('msg').textContent='Earlier payments are more than you have earned after retainage ('+f(e)+'). Check the numbers.';else{$('due').textContent=f(Math.max(0,d));$('msg').textContent='Retainage held so far '+f(h)+'. Earned after retainage '+f(e)+'.'}}
+const q=n('ret2')/100,k=n('net');$('gross').textContent='-';if(k<=0)$('msg2').textContent='Enter the check amount.';else if(q>=1)$('msg2').textContent='Retainage has to be less than 100%.';else{const g=k/(1-q);$('gross').textContent=f(g);$('msg2').textContent='Retainage held from this check '+f(g-k)+'.'}}
+document.querySelectorAll('input').forEach(e=>e.oninput=draw);draw();</script></body></html>
